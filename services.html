@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="Explore NISAM.N services in brand strategy, digital marketing, SEO, AI video editing, AI web design and AI-assisted design.">
+  <title>Services — NISAM.N</title>
+  <style>
+    :root { color-scheme:dark; --bg:#090909; --white:#f4f1eb; --muted:#96948f; --line:#33312d; --accent:#d3f36b; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--white); font-family:Arial,Helvetica,sans-serif; }
+    a { color:inherit; text-decoration:none; }
+    .wrap { width:min(1240px,calc(100% - 64px)); margin:auto; }
+    .nav { height:88px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); }
+    .brand { font-size:22px; font-weight:900; letter-spacing:-1.5px; }
+    .nav-links { display:flex; align-items:center; gap:30px; color:#c4c1ba; font-size:12px; }
+    .nav-links a:hover,.nav-links .active { color:var(--accent); }
+    .nav-cta { border:1px solid #68665f; padding:13px 18px; color:var(--white); }
+    .nav-links a:hover,.nav-links .active { color:var(--accent); }
+    .hero { padding:clamp(90px,15vw,190px) 0 100px; }
+    .eyebrow { color:var(--accent); font-size:11px; letter-spacing:.2em; text-transform:uppercase; }
+    .hero h1 { max-width:900px; margin:28px 0; font-size:clamp(64px,12vw,150px); line-height:.83; letter-spacing:-.09em; }
+    .hero h1 span { color:#77756f; }
+    .hero > p:not(.eyebrow) { max-width:560px; color:#aaa8a2; font-size:17px; line-height:1.7; }
+    .button { display:inline-flex; align-items:center; gap:24px; margin-top:30px; padding:16px 20px; background:var(--accent); color:#10110a; font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; transition:transform .2s,background .2s; }
+    .button:hover { transform:translateY(-3px); background:#e1ff8b; }
+    .section { padding:75px 0 130px; border-top:1px solid var(--line); }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:30px; margin-bottom:55px; }
+    .section h2 { font-size:clamp(38px,6vw,76px); line-height:.95; letter-spacing:-.075em; }
+    .section-head>p { max-width:370px; color:var(--muted); font-size:14px; line-height:1.7; }
+    .grid { display:grid; grid-template-columns:repeat(2,1fr); border-top:1px solid var(--line); }
+    .skill-card { min-width:0; padding:18px 30px 24px 0; border-bottom:1px solid var(--line); }
+    .skill-card:nth-child(odd) { border-right:1px solid var(--line); }
+    .skill-card:nth-child(even) { padding-left:30px; }
+    .skill-card summary { display:block; list-style:none; cursor:pointer; outline:none; }
+    .skill-card summary::-webkit-details-marker { display:none; }
+    .skill-card summary:focus-visible { outline:2px solid var(--accent); outline-offset:5px; }
+    .skill-visual { height:190px; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; isolation:isolate; background:#141513; transition:background .45s ease,transform .55s cubic-bezier(.2,.75,.2,1),filter .45s ease; }
+    .skill-visual::before,.skill-visual::after { content:""; position:absolute; z-index:-1; transition:transform .65s cubic-bezier(.2,.75,.2,1),opacity .45s ease,border-color .45s ease,background .45s ease; }
+    .skill-visual::before { width:150px; height:150px; border:1px solid rgba(211,243,107,.36); border-radius:50%; transform:translate(-28px,12px) rotate(-16deg); }
+    .skill-visual::after { width:85px; height:85px; right:15%; bottom:-16px; border-radius:50%; background:rgba(211,243,107,.12); }
+    .visual-label { color:#e9e6db; font-size:clamp(22px,3.5vw,42px); font-weight:800; letter-spacing:-.08em; text-align:center; }
+    .visual-sub { position:absolute; left:16px; bottom:14px; color:#aaa8a2; font-size:9px; letter-spacing:.17em; text-transform:uppercase; }
+    .visual-line { position:absolute; width:40%; height:1px; right:12%; top:30%; background:rgba(211,243,107,.65); transform:rotate(-22deg); }
+    .visual--strategy { background:linear-gradient(135deg,#1b2016,#111); }
+    .visual--marketing { background:linear-gradient(135deg,#161d22,#111); }
+    .visual--marketing::before { width:180px; height:80px; border:0; border-bottom:2px solid #d3f36b; border-radius:50%; transform:rotate(-20deg); }
+    .visual--content { background:linear-gradient(135deg,#201718,#111); }
+    .visual--content::before { width:120px; height:120px; border-radius:0; border-color:rgba(255,170,130,.4); transform:translate(25px,0) rotate(45deg); }
+    .visual--social { background:linear-gradient(135deg,#1c1822,#111); }
+    .visual--social::before { width:90px; height:130px; border-radius:44px; border-color:rgba(208,164,255,.48); transform:translate(-45px,5px) rotate(-15deg); }
+    .visual--seo { background:linear-gradient(135deg,#17201f,#111); }
+    .visual--seo::before { width:90px; height:90px; border:8px solid rgba(211,243,107,.55); border-right-color:transparent; transform:rotate(-35deg); }
+    .visual--story { background:linear-gradient(135deg,#201d15,#111); }
+    .visual--story::before { width:160px; height:92px; border-radius:12px; border-color:rgba(255,208,122,.45); transform:translateY(10px) rotate(-8deg); }
+    .visual--video { background:linear-gradient(135deg,#201611,#111); }
+    .visual--video::before { width:96px; height:96px; border-radius:50%; border:1px solid rgba(255,147,73,.65); transform:translateX(-12px); }
+    .visual--video::after { width:0; height:0; right:auto; bottom:auto; border-top:14px solid transparent; border-bottom:14px solid transparent; border-left:22px solid #ffd38b; background:transparent; transform:translateX(2px); }
+    .visual--web { background:linear-gradient(135deg,#15202a,#111); }
+    .visual--web::before { width:160px; height:104px; border-radius:8px; border-color:rgba(121,199,255,.55); transform:translate(-4px,2px); }
+    .visual--web::after { width:90px; height:60px; right:calc(50% - 45px); bottom:calc(50% - 30px); border-radius:4px; background:rgba(121,199,255,.14); }
+    .visual--design { background:linear-gradient(135deg,#221827,#111); }
+    .visual--design::before { width:115px; height:115px; border-radius:28% 72% 55% 45%; border-color:rgba(231,149,255,.7); transform:translate(-22px,8px) rotate(25deg); }
+    .skill-card:is(:hover,:focus-within,[open]) .visual--strategy { background:linear-gradient(135deg,#303a21,#14170f); }
+    .skill-card:is(:hover,:focus-within,[open]) .visual--marketing { background:linear-gradient(135deg,#243845,#111820); }
+    .skill-card:is(:hover,:focus-within,[open]) .visual--content { background:linear-gradient(135deg,#382627,#171111); }
+    .skill-card:is(:hover,:focus-within,[open]) .visual--social { background:linear-gradient(135deg,#33263e,#17131d); }
+    .skill-card:is(:hover,:focus-within,[open]) .visual--seo { background:linear-gradient(135deg,#293c39,#101917); }
+    .skill-card:is(:hover,:focus-within,[open]) .visual--story { background:linear-gradient(135deg,#3c3320,#19150d); }
+    .skill-card:is(:hover,:focus-within,[open]) .visual--video { background:linear-gradient(135deg,#482515,#1c110b); }
+    .skill-card:is(:hover,:focus-within,[open]) .visual--web { background:linear-gradient(135deg,#23405a,#101821); }
+    .skill-card:is(:hover,:focus-within,[open]) .visual--design { background:linear-gradient(135deg,#3d2945,#1b1420); }
+    .skill-heading { display:flex; align-items:center; gap:16px; padding:22px 4px 8px; }
+    .skill-num { flex:0 0 auto; color:var(--accent); font-size:11px; letter-spacing:.1em; }
+    .skill-title { flex:1; font-size:clamp(20px,2.6vw,27px); font-weight:700; letter-spacing:-.045em; }
+    .skill-mark { color:var(--muted); font-size:20px; transition:transform .3s ease,color .3s ease; }
+    .skill-card[open] .skill-mark { color:var(--accent); transform:rotate(45deg); }
+    .skill-details { display:grid; grid-template-rows:0fr; opacity:0; visibility:hidden; transition:grid-template-rows .45s cubic-bezier(.2,.75,.2,1),opacity .35s ease,visibility 0s linear .45s; }
+    .skill-card[open] .skill-details { grid-template-rows:1fr; opacity:1; visibility:visible; transition-delay:0s; }
+    .skill-details-inner { min-height:0; overflow:hidden; padding:0 4px; }
+    .skill-card[open] .skill-details-inner { padding-top:7px; }
+    .skill-details p { max-width:480px; color:#aaa8a2; font-size:14px; line-height:1.7; }
+    .skill-details p+p { margin-top:14px; }
+    .skill-details strong { color:var(--white); font-size:10px; letter-spacing:.15em; text-transform:uppercase; }
+    .skill-tools { color:var(--accent)!important; font-size:12px!important; }
+    .skill-card:is(:hover,:focus-within,[open]) .skill-visual { transform:translateY(-3px); filter:brightness(1.18); }
+    .skill-card:is(:hover,:focus-within,[open]) .skill-visual::before { transform:translate(5px,-5px) rotate(10deg) scale(1.12); opacity:.9; }
+    .skill-card:is(:hover,:focus-within,[open]) .skill-visual::after { transform:translate(-8px,-8px) scale(1.16); opacity:.8; }
+    .skill-card:is(:hover,:focus-within,[open]) .visual--video::after { transform:translate(4px,0) scale(1.12); }
+    .next { display:flex; justify-content:space-between; align-items:center; gap:25px; padding:38px 0; border-top:1px solid var(--line); }
+    .next span { color:var(--muted); font-size:11px; letter-spacing:.15em; }
+    .next a { font-size:clamp(28px,5vw,55px); letter-spacing:-.06em; }
+    .next a:hover { color:var(--accent); }
+    footer { border-top:1px solid var(--line); padding:28px 0; color:var(--muted); font-size:11px; }
+    .footer-inner { display:flex; justify-content:space-between; gap:20px; align-items:center; }
+    .footer-brand { color:var(--white); font-weight:900; font-size:16px; letter-spacing:-.07em; }
+    @media(max-width:760px) { .wrap{width:min(100% - 40px,600px)}.nav{height:72px}.nav-links{gap:14px}.nav-links a:not(.nav-cta){display:none}.hero{padding:95px 0 75px}.section{padding:70px 0 90px}.section-head{align-items:start;flex-direction:column;margin-bottom:38px}.footer-inner{align-items:start;flex-direction:column} }
+    @media(max-width:560px) { .wrap{width:calc(100% - 36px)}.grid{grid-template-columns:1fr}.skill-card:nth-child(odd){border-right:0}.skill-card:nth-child(even){padding-left:0}.skill-visual{height:165px}.next{align-items:start;flex-direction:column} }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.js .scroll-reveal{opacity:1;transform:none} }
+  </style>
+  <link rel="stylesheet" href="scroll-motion.css">
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="index.html" aria-label="NISAM.N home">NISAM.N</a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html#about">ABOUT</a><a href="skills.html">SKILLS</a><a class="active" href="services.html" aria-current="page">SERVICES</a><a href="index.html#approach">APPROACH</a><a class="nav-cta" href="index.html#contact">LET'S TALK ↗</a>
+    </nav>
+  </header>
+  <main>
+    <section class="wrap hero scroll-reveal">
+      <p class="eyebrow">NISAM.N / SERVICES</p>
+      <h1>SERVICES<br>THAT <span>MOVE.</span></h1>
+      <p>Creative strategy and AI-assisted production to help your brand get noticed, connect with people, and grow with purpose.</p>
+      <a class="button" href="mailto:nisamudhinnalakkath@gmail.com?subject=Project%20inquiry">INQUIRE ABOUT A PROJECT <span>↗</span></a>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head scroll-reveal"><h2>WHAT I OFFER</h2><p>Explore an offer for your next project. Open any service for the approach, deliverables, and tools.</p></div>
+        <div class="grid">
+          <details class="skill-card interactive-card scroll-reveal">
+            <summary><span class="skill-visual visual--strategy" aria-hidden="true"><span class="visual-label">BRAND / VOICE</span><span class="visual-line"></span><span class="visual-sub">Position · Story · Identity</span></span><span class="skill-heading"><span class="skill-num">01 —</span><span class="skill-title" role="heading" aria-level="3">Brand Strategy</span><span class="skill-mark" aria-hidden="true">＋</span></span></summary>
+            <div class="skill-details"><div class="skill-details-inner"><p>Define your positioning, brand voice, and key messages, then turn them into a practical direction for a distinctive identity.</p><p class="skill-tools"><strong>Tools &amp; workflow</strong><br>Figma · Notion · audience research · positioning and messaging frameworks</p></div></div>
+          </details>
+          <details class="skill-card interactive-card scroll-reveal">
+            <summary><span class="skill-visual visual--marketing" aria-hidden="true"><span class="visual-label">REACH → GROW</span><span class="visual-line"></span><span class="visual-sub">Plan · Launch · Learn</span></span><span class="skill-heading"><span class="skill-num">02 —</span><span class="skill-title" role="heading" aria-level="3">Digital Marketing Campaigns</span><span class="skill-mark" aria-hidden="true">＋</span></span></summary>
+            <div class="skill-details"><div class="skill-details-inner"><p>Plan and run focused campaigns that connect audience insight to clear goals, then track results and refine the next move.</p><p class="skill-tools"><strong>Tools &amp; workflow</strong><br>Google Analytics 4 · Google Ads · Meta Business Suite · campaign reporting</p></div></div>
+          </details>
+          <details class="skill-card interactive-card scroll-reveal">
+            <summary><span class="skill-visual visual--content" aria-hidden="true"><span class="visual-label">STORY<br>→ SIGNAL</span><span class="visual-sub">Useful, consistent, human</span></span><span class="skill-heading"><span class="skill-num">03 —</span><span class="skill-title" role="heading" aria-level="3">Content Strategy</span><span class="skill-mark" aria-hidden="true">＋</span></span></summary>
+            <div class="skill-details"><div class="skill-details-inner"><p>Build content pillars, campaign messages, and an editorial plan that keeps your brand useful, consistent, and easy to recognize.</p><p class="skill-tools"><strong>Tools &amp; workflow</strong><br>Notion · Google Trends · Search Console · editorial calendars</p></div></div>
+          </details>
+          <details class="skill-card interactive-card scroll-reveal">
+            <summary><span class="skill-visual visual--social" aria-hidden="true"><span class="visual-label">SOCIAL<br>IN MOTION</span><span class="visual-sub">Create · Connect · Respond</span></span><span class="skill-heading"><span class="skill-num">04 —</span><span class="skill-title" role="heading" aria-level="3">Social Media</span><span class="skill-mark" aria-hidden="true">＋</span></span></summary>
+            <div class="skill-details"><div class="skill-details-inner"><p>Plan a publishing calendar, create platform-fit content, and keep your community active with thoughtful, consistent management.</p><p class="skill-tools"><strong>Tools &amp; workflow</strong><br>Meta Business Suite · Canva · native platform analytics · content calendars</p></div></div>
+          </details>
+          <details class="skill-card interactive-card scroll-reveal">
+            <summary><span class="skill-visual visual--seo" aria-hidden="true"><span class="visual-label">FIND<br>WHAT MATTERS</span><span class="visual-sub">Search intent → discovery</span></span><span class="skill-heading"><span class="skill-num">05 —</span><span class="skill-title" role="heading" aria-level="3">SEO &amp; Search Campaigns</span><span class="skill-mark" aria-hidden="true">＋</span></span></summary>
+            <div class="skill-details"><div class="skill-details-inner"><p>Improve discoverability with search-intent research, technical and on-page priorities, and paid search campaigns built around your goals.</p><p class="skill-tools"><strong>Tools &amp; workflow</strong><br>Google Search Console · Google Analytics 4 · Google Ads · Semrush</p></div></div>
+          </details>
+          <details class="skill-card interactive-card scroll-reveal">
+            <summary><span class="skill-visual visual--story" aria-hidden="true"><span class="visual-label">FRAME<br>THE STORY</span><span class="visual-sub">Edit · Pace · Polish</span></span><span class="skill-heading"><span class="skill-num">06 —</span><span class="skill-title" role="heading" aria-level="3">Visual Storytelling</span><span class="skill-mark" aria-hidden="true">＋</span></span></summary>
+            <div class="skill-details"><div class="skill-details-inner"><p>Turn raw footage and ideas into polished edits with a clear narrative, purposeful pacing, and a consistent visual finish.</p><p class="skill-tools"><strong>Tools &amp; workflow</strong><br>Adobe Premiere Pro · DaVinci Resolve · After Effects · storyboards and edit reviews</p></div></div>
+          </details>
+          <details class="skill-card interactive-card scroll-reveal">
+            <summary><span class="skill-visual visual--video" aria-hidden="true"><span class="visual-label">AI VIDEO<br>WORKFLOW</span><span class="visual-sub">Assist · Generate · Refine</span></span><span class="skill-heading"><span class="skill-num">07 —</span><span class="skill-title" role="heading" aria-level="3">AI Video Editing</span><span class="skill-mark" aria-hidden="true">＋</span></span></summary>
+            <div class="skill-details"><div class="skill-details-inner"><p>Accelerate edits with transcript-based cutting, captioning, audio cleanup, shot discovery, masks, and selected generative extensions. Review and refine generated or restyled shots in the final edit.</p><p class="skill-tools"><strong>Tools &amp; workflow</strong><br>Premiere Pro Text-Based Editing, Enhance Speech, Generative Extend · DaVinci Resolve Studio Neural Engine, Magic Mask, IntelliTrack · Runway Edit Studio · Adobe Firefly video generation</p></div></div>
+          </details>
+          <details class="skill-card interactive-card scroll-reveal">
+            <summary><span class="skill-visual visual--web" aria-hidden="true"><span class="visual-label">PROMPT →<br>PROTOTYPE</span><span class="visual-sub">Design · Build · Test</span></span><span class="skill-heading"><span class="skill-num">08 —</span><span class="skill-title" role="heading" aria-level="3">AI Web Design</span><span class="skill-mark" aria-hidden="true">＋</span></span></summary>
+            <div class="skill-details"><div class="skill-details-inner"><p>Turn a brief or visual reference into a responsive website, then refine the generated build for accessibility, clarity, and real-world content.</p><p class="skill-tools"><strong>Tools &amp; workflow</strong><br>Cursor · Visual Studio Code · Figma Make · AI-assisted HTML, CSS, and JavaScript workflows</p></div></div>
+          </details>
+          <details class="skill-card interactive-card scroll-reveal">
+            <summary><span class="skill-visual visual--design" aria-hidden="true"><span class="visual-label">IDEA →<br>VISUAL SYSTEM</span><span class="visual-sub">Explore · Select · Refine</span></span><span class="skill-heading"><span class="skill-num">09 —</span><span class="skill-title" role="heading" aria-level="3">AI Design</span><span class="skill-mark" aria-hidden="true">＋</span></span></summary>
+            <div class="skill-details"><div class="skill-details-inner"><p>Create and refine campaign visuals, concept directions, and brand assets with AI-assisted exploration and human-led art direction.</p><p class="skill-tools"><strong>Tools &amp; workflow</strong><br>Figma Make · Adobe Firefly · prompt and reference-image workflows · human-led art direction</p></div></div>
+          </details>
+        </div>
+        <div class="next scroll-reveal"><span>READY TO GET STARTED?</span><a href="mailto:nisamudhinnalakkath@gmail.com?subject=Project%20inquiry">Inquire about a project ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="scroll-reveal"><div class="wrap footer-inner"><a class="footer-brand" href="index.html">NISAM.N</a><p>Digital Marketing | Storytelling | Creative Strategy</p><p>© 2026 NISAM.N</p></div></footer>
+  <script src="scroll-motion.js"></script>
+  <script>
+    const skillCards = document.querySelectorAll('.skill-card');
+    skillCards.forEach(card => {
+      card.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse' || event.pointerType === 'pen') card.open = true;
+      });
+      const summary = card.querySelector('summary');
+      summary.addEventListener('pointerdown', () => { card.dataset.openBeforePress = String(card.open); });
+      summary.addEventListener('click', event => {
+        if (event.detail > 0) {
+          event.preventDefault();
+          card.open = window.matchMedia('(hover: hover)').matches
+            ? true
+            : card.dataset.openBeforePress !== 'true';
+        }
+        delete card.dataset.openBeforePress;
+      });
+      card.addEventListener('pointerleave', event => {
+        if ((event.pointerType === 'mouse' || event.pointerType === 'pen') && !card.contains(document.activeElement)) card.open = false;
+      });
+      card.addEventListener('focusin', () => { card.open = true; });
+      card.addEventListener('focusout', event => {
+        if (!card.contains(event.relatedTarget) && !card.matches(':hover')) card.open = false;
+      });
+    });
+
+  </script>
+</body>
+</html>
